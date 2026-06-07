@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Durgesh Assistant</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#e5ddd5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.chat-container{
+    width:380px;
+    height:650px;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+.header{
+    background:#075E54;
+    color:#fff;
+    padding:12px 15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:bold;
+}
+
+.delete-btn{
+    background:#e53935;
+    color:#fff;
+    border:none;
+    padding:6px 10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.chat-box{
+    flex:1;
+    overflow-y:auto;
+    padding:15px;
+    background:#efeae2;
+}
+
+.message{
+    max-width:75%;
+    padding:10px 14px;
+    margin:8px 0;
+    border-radius:8px;
+    word-wrap:break-word;
+}
+
+.user{
+    background:#dcf8c6;
+    margin-left:auto;
+}
+
+.bot{
+    background:#fff;
+    border:1px solid #ddd;
+}
+
+.input-area{
+    display:flex;
+    padding:10px;
+    background:#f0f0f0;
+}
+
+.input-area input{
+    flex:1;
+    padding:10px 15px;
+    border:none;
+    border-radius:25px;
+    outline:none;
+}
+
+.input-area button{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    background:#25D366;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    margin-left:8px;
+}
+</style>
+
+<script>
+const know = {
+    "Hello":"Hi !",
+    "hello":"Hi !",
+    "HELLO":"Hello!",
+    "Who are you?":"I am Durgesh Assistant",
+    "How are you?":"I am Fine",
+    "How old are you?":"I am infinity in age"
+};
+
+function addMessage(text,type){
+    let msg=document.createElement("div");
+    msg.className="message "+type;
+    msg.innerHTML=text;
+
+    document.getElementById("chatBox").appendChild(msg);
+
+    let chat=document.getElementById("chatBox");
+    chat.scrollTop=chat.scrollHeight;
+}
+
+function talk(){
+    let user=document.getElementById("userBox").value.trim();
+
+    if(user==="") return;
+
+    addMessage(user,"user");
+    document.getElementById("userBox").value="";
+
+    if(know[user]){
+        addMessage(know[user],"bot");
+    }else{
+        addMessage("I don't understand...","bot");
+    }
+}
+
+function clearChat(){
+    document.getElementById("chatBox").innerHTML =
+    '<div class="message bot">👋 Welcome! ChatBot Developed By Durgesh Kaiwart</div>';
+}
+
+function checkEnter(event){
+    if(event.key==="Enter"){
+        talk();
+    }
+}
+</script>
+
+</head>
+<body>
+
+<div class="chat-container">
+
+    <div class="header">
+        <span>Durgesh Assistant</span>
+        <button class="delete-btn" onclick="clearChat()">🗑 Delete</button>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="message bot">
+            👋 Welcome! ChatBot Developed By Durgesh Kaiwart
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text"
+               id="userBox"
+               placeholder="Type a message..."
+               onkeypress="checkEnter(event)">
+        <button onclick="talk()">➤</button>
+    </div>
+
+</div>
+
+</body>
+</html>
